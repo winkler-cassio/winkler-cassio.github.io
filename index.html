@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -69,11 +68,17 @@
       color-scheme: dark;
 
       --bg: #060a12;
+      --surface: rgba(13, 20, 34, 0.55);
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --input-bg: rgba(6, 10, 18, 0.65);
       --text: #eef3fb;
       --muted: #8fa0ba;
       --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.14);
       --blue: #5b8cff;
       --line: rgba(255,255,255,.07);
+      --success: #34d399;
+      --error: #f87171;
     }
 
     *,
@@ -93,10 +98,10 @@
       margin: 0;
 
       padding:
-        max(1rem, env(safe-area-inset-top))
-        max(1rem, env(safe-area-inset-right))
-        max(1rem, env(safe-area-inset-bottom))
-        max(1rem, env(safe-area-inset-left));
+        max(1.5rem, env(safe-area-inset-top))
+        max(1.5rem, env(safe-area-inset-right))
+        max(1.5rem, env(safe-area-inset-bottom))
+        max(1.5rem, env(safe-area-inset-left));
 
       background: var(--bg);
       color: var(--text);
@@ -164,16 +169,31 @@
       position: relative;
       z-index: 1;
 
-      width: min(100%, 860px);
-      padding: clamp(2rem, 6vh, 3rem) 0;
+      width: min(100%, 1140px);
+      padding: clamp(1.5rem, 4vh, 2.5rem) 0;
+
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
 
       animation: fade-in .9s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    @media (min-width: 920px) {
+      main {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .hero {
+      min-width: 0;
     }
 
     h1 {
       margin: 0;
 
-      font-size: clamp(2rem, 9vw, 6rem);
+      font-size: clamp(2.4rem, 7.5vw, 5.4rem);
       line-height: 1;
       font-weight: 800;
       letter-spacing: -.04em;
@@ -183,7 +203,7 @@
     }
 
     .contact {
-      margin: 2.4rem 0 0;
+      margin: 2rem 0 0;
 
       font-family:
         ui-monospace,
@@ -192,13 +212,14 @@
         Consolas,
         monospace;
 
-      font-size: clamp(.9rem, 3vw, 1.2rem);
+      font-size: clamp(.9rem, 2.2vw, 1.12rem);
       font-weight: 500;
       line-height: 1.6;
 
       color: var(--muted);
 
       overflow-wrap: anywhere;
+      min-height: 1.8em;
     }
 
     .contact a {
@@ -237,6 +258,301 @@
 
     .typing .contact .cur {
       display: inline-block;
+    }
+
+    /* Botões / Chamadas abaixo do e-mail */
+    .actions {
+      margin-top: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-action {
+      appearance: none;
+      font-family:
+        ui-monospace,
+        "SFMono-Regular",
+        Menlo,
+        Consolas,
+        monospace;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      border: 1px solid var(--surface-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      cursor: pointer;
+      transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+    }
+
+    .btn-action:not([aria-disabled="true"]):hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-action:not([aria-disabled="true"]):focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .btn-action[aria-disabled="true"] {
+      color: var(--muted);
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .btn-action svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Formulário na lateral direita */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 3vw, 2rem);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-header {
+      margin-bottom: 1.35rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      margin: 0.3rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-family:
+        ui-monospace,
+        "SFMono-Regular",
+        Menlo,
+        Consolas,
+        monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--surface-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(143, 160, 186, 0.45);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 0.35rem;
+      padding: 0.78rem 1.2rem;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(91, 140, 255, 0.16));
+      color: var(--text);
+      font-family:
+        ui-monospace,
+        "SFMono-Regular",
+        Menlo,
+        Consolas,
+        monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.26), rgba(91, 140, 255, 0.24));
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin: 0.85rem 0 0;
+      font-size: 0.83rem;
+      line-height: 1.4;
+      min-height: 1.2em;
+    }
+
+    .form-status.success {
+      color: var(--success);
+    }
+
+    .form-status.error {
+      color: var(--error);
+    }
+
+    /* Modal Minimalista do Currículo */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      padding: 1.25rem;
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+
+      display: grid;
+      place-items: center;
+
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      position: relative;
+      width: min(100%, 420px);
+      background: #0a101d;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.75),
+        0 0 40px -15px rgba(34, 211, 238, 0.18);
+
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.22s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .modal-backdrop.is-open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 32px;
+      height: 32px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .modal-close:focus-visible {
+      outline: 2px solid var(--cyan);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-family:
+        ui-monospace,
+        "SFMono-Regular",
+        Menlo,
+        Consolas,
+        monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .modal-desc {
+      margin: 0.45rem 0 1.35rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
     }
 
     .sr {
@@ -289,71 +605,370 @@
 <body>
 
   <main>
-    <h1>Cássio Winkler</h1>
+    <!-- Coluna Esquerda -->
+    <section class="hero">
+      <h1>Cássio Winkler</h1>
 
-    <p class="contact">
-      <span class="sr">Entre em contato:</span>
+      <p class="contact">
+        <span class="sr">Entre em contato: contato@cassiowinkler.com.br</span>
 
-      <span id="lbl" aria-hidden="true">Entre em contato: </span>
+        <span id="lbl" aria-hidden="true">Entre em contato: </span>
 
-      <a
-        id="mail"
-        href="mailto:contato@cassiowinkler.com.br"
-        aria-label="contato@cassiowinkler.com.br"
-      >contato@cassiowinkler.com.br</a>
+        <a
+          id="mail"
+          href="mailto:contato@cassiowinkler.com.br"
+          aria-label="contato@cassiowinkler.com.br"
+        >contato@cassiowinkler.com.br</a>
 
-      <i class="cur" aria-hidden="true"></i>
-    </p>
+        <i class="cur" aria-hidden="true"></i>
+      </p>
+
+      <!-- Chamadas / Botões -->
+      <nav class="actions" aria-label="Navegação rápida">
+        <button type="button" class="btn-action" id="btn-cv">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Currículo
+        </button>
+
+        <button type="button" class="btn-action" aria-disabled="true" tabindex="-1">
+          Projetos
+        </button>
+
+        <button type="button" class="btn-action" aria-disabled="true" tabindex="-1">
+          Serviços
+        </button>
+      </nav>
+    </section>
+
+    <!-- Coluna Direita: Formulário de Contato -->
+    <aside class="contact-card" aria-labelledby="contact-form-title">
+      <div class="card-header">
+        <h2 id="contact-form-title" class="card-title">Enviar mensagem</h2>
+        <p class="card-subtitle">Retorno direto no seu e-mail.</p>
+      </div>
+
+      <form id="contact-form" action="https://formspree.io/f/xrpkbzpq" method="POST">
+        <!-- Honeypot anti-spam -->
+        <input type="text" name="_gotcha" class="sr" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="Novo contato pelo site - cassiowinkler.com.br">
+
+        <div class="form-group">
+          <label for="c-name" class="form-label">Nome</label>
+          <input
+            id="c-name"
+            name="name"
+            type="text"
+            class="form-input"
+            placeholder="Seu nome"
+            required
+            autocomplete="name"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="c-email" class="form-label">E-mail</label>
+          <input
+            id="c-email"
+            name="email"
+            type="email"
+            class="form-input"
+            placeholder="voce@exemplo.com"
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="c-message" class="form-label">Mensagem</label>
+          <textarea
+            id="c-message"
+            name="message"
+            class="form-textarea"
+            placeholder="Como posso ajudar?"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="contact-submit">
+          Enviar contato
+        </button>
+
+        <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
   </main>
+
+  <!-- Modal de Solicitação de Dados para Currículo -->
+  <div
+    id="cv-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cv-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="cv-modal-close" aria-label="Fechar janela">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <span class="modal-badge">Acesso ao PDF</span>
+      <h2 id="cv-modal-title" class="modal-title">Visualizar Currículo</h2>
+      <p class="modal-desc">
+        Informe seus dados abaixo para liberar imediatamente o acesso ao currículo em PDF.
+      </p>
+
+      <form id="cv-form">
+        <input type="text" name="_gotcha" class="sr" tabindex="-1" autocomplete="off">
+
+        <div class="form-group">
+          <label for="cv-name" class="form-label">Nome completo</label>
+          <input
+            id="cv-name"
+            name="name"
+            type="text"
+            class="form-input"
+            placeholder="Seu nome"
+            required
+            autocomplete="name"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="cv-email" class="form-label">E-mail</label>
+          <input
+            id="cv-email"
+            name="email"
+            type="email"
+            class="form-input"
+            placeholder="voce@empresa.com"
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="cv-phone" class="form-label">Telefone / WhatsApp</label>
+          <input
+            id="cv-phone"
+            name="phone"
+            type="tel"
+            class="form-input"
+            placeholder="(00) 00000-0000"
+            required
+            autocomplete="tel"
+          >
+        </div>
+
+        <button type="submit" class="btn-submit" id="cv-submit">
+          Acessar Currículo
+        </button>
+
+        <p id="cv-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
 
   <script>
     (() => {
+      const CV_URL = "https://cassiowinkler.com.br/cv/Curr%C3%ADculo-C%C3%A1ssio-Winkler.pdf";
+      const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpkbzpq";
+
+      /* 1. Efeito de digitação */
       const label = document.getElementById("lbl");
       const mail = document.getElementById("mail");
       const main = document.querySelector("main");
 
-      if (!label || !mail || !main) return;
+      if (label && mail && main && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const labelText = label.textContent;
+        const mailText = mail.textContent;
+        let position = 0;
+        const total = labelText.length + mailText.length;
 
-      // Preserva o conteúdo quando o usuário prefere menos animações.
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-      }
+        label.textContent = "";
+        mail.textContent = "";
 
-      const labelText = label.textContent;
-      const mailText = mail.textContent;
+        function type() {
+          position++;
+          label.textContent = labelText.slice(0, Math.min(position, labelText.length));
 
-      let position = 0;
+          if (position > labelText.length) {
+            mail.textContent = mailText.slice(0, position - labelText.length);
+          }
 
-      const total = labelText.length + mailText.length;
-
-      label.textContent = "";
-      mail.textContent = "";
-
-      function type() {
-        position++;
-
-        label.textContent = labelText.slice(
-          0,
-          Math.min(position, labelText.length)
-        );
-
-        if (position > labelText.length) {
-          mail.textContent = mailText.slice(
-            0,
-            position - labelText.length
-          );
+          if (position < total) {
+            window.setTimeout(type, 65);
+          }
         }
 
-        if (position < total) {
-          window.setTimeout(type, 65);
-        }
+        window.setTimeout(() => {
+          main.classList.add("typing");
+          type();
+        }, 1400);
       }
 
-      window.setTimeout(() => {
-        main.classList.add("typing");
-        type();
-      }, 1400);
+      /* 2. Controle do Modal do Currículo */
+      const modal = document.getElementById("cv-modal");
+      const btnCv = document.getElementById("btn-cv");
+      const btnClose = document.getElementById("cv-modal-close");
+      const cvForm = document.getElementById("cv-form");
+      const cvNameInput = document.getElementById("cv-name");
+      const cvPhoneInput = document.getElementById("cv-phone");
+      const cvSubmit = document.getElementById("cv-submit");
+      const cvStatus = document.getElementById("cv-status");
 
+      function openCvModal() {
+        if (!modal) return;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        window.setTimeout(() => cvNameInput && cvNameInput.focus(), 80);
+      }
+
+      function closeCvModal() {
+        if (!modal) return;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (btnCv) btnCv.focus();
+      }
+
+      if (btnCv) {
+        btnCv.addEventListener("click", openCvModal);
+      }
+
+      if (btnClose) {
+        btnClose.addEventListener("click", closeCvModal);
+      }
+
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeCvModal();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+          closeCvModal();
+        }
+      });
+
+      /* Intercepta qualquer link apontando para o PDF na página */
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("a");
+        if (!link) return;
+        const href = decodeURIComponent(link.getAttribute("href") || "");
+        if (href.includes("/cv/Currículo-Cássio-Winkler.pdf")) {
+          e.preventDefault();
+          openCvModal();
+        }
+      });
+
+      /* Abre o modal automaticamente se vier redirecionado da URL direta do PDF */
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("cv") === "1" || window.location.hash === "#curriculo") {
+        openCvModal();
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      /* Máscara simples de telefone */
+      if (cvPhoneInput) {
+        cvPhoneInput.addEventListener("input", (e) => {
+          let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+          if (v.length > 6) {
+            v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+          } else if (v.length > 2) {
+            v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+          } else if (v.length > 0) {
+            v = `(${v}`;
+          }
+          e.target.value = v;
+        });
+      }
+
+      /* Envio do Modal e liberação do Currículo */
+      if (cvForm) {
+        cvForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          cvStatus.textContent = "";
+          cvStatus.className = "form-status";
+          cvSubmit.disabled = true;
+          cvSubmit.textContent = "Liberando...";
+
+          const formData = new FormData(cvForm);
+          formData.append("_subject", "Download de Currículo - cassiowinkler.com.br");
+
+          try {
+            await fetch(FORMSPREE_ENDPOINT, {
+              method: "POST",
+              body: formData,
+              headers: { Accept: "application/json" }
+            });
+          } catch (_) {
+            // Mesmo se houver bloqueio de rede no Formspree, libera o PDF para não travar o usuário
+          } finally {
+            cvSubmit.disabled = false;
+            cvSubmit.textContent = "Acessar Currículo";
+            cvStatus.textContent = "Acesso liberado! Abrindo PDF...";
+            cvStatus.classList.add("success");
+
+            // Define cookie temporário caso use regra no servidor
+            document.cookie = "cv_unlocked=1; path=/; max-age=3600; SameSite=Lax";
+
+            window.setTimeout(() => {
+              window.open(CV_URL, "_blank", "noopener,noreferrer");
+              cvForm.reset();
+              closeCvModal();
+              cvStatus.textContent = "";
+            }, 450);
+          }
+        });
+      }
+
+      /* 3. Envio assíncrono do Formulário de Contato Lateral */
+      const contactForm = document.getElementById("contact-form");
+      const contactSubmit = document.getElementById("contact-submit");
+      const contactStatus = document.getElementById("contact-status");
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          contactStatus.textContent = "";
+          contactStatus.className = "form-status";
+          contactSubmit.disabled = true;
+          contactSubmit.textContent = "Enviando...";
+
+          try {
+            const response = await fetch(FORMSPREE_ENDPOINT, {
+              method: "POST",
+              body: new FormData(contactForm),
+              headers: { Accept: "application/json" }
+            });
+
+            if (response.ok) {
+              contactStatus.textContent = "Mensagem enviada com sucesso. Obrigado pelo contato!";
+              contactStatus.classList.add("success");
+              contactForm.reset();
+            } else {
+              throw new Error("Erro no envio");
+            }
+          } catch (_) {
+            contactStatus.textContent = "Não foi possível enviar agora. Tente pelo e-mail ao lado.";
+            contactStatus.classList.add("error");
+          } finally {
+            contactSubmit.disabled = false;
+            contactSubmit.textContent = "Enviar contato";
+          }
+        });
+      }
     })();
   </script>
 
