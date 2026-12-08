@@ -270,6 +270,7 @@
 
     .btn-action {
       appearance: none;
+      text-decoration: none;
       font-family:
         ui-monospace,
         "SFMono-Regular",
@@ -308,6 +309,26 @@
     .btn-action:not([aria-disabled="true"]):focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 3px;
+    }
+
+    .btn-action--web {
+      border-color: rgba(34, 211, 238, 0.36);
+      background: linear-gradient(
+        135deg,
+        rgba(34, 211, 238, 0.14),
+        rgba(91, 140, 255, 0.14)
+      );
+      color: var(--text);
+    }
+
+    .btn-action--web:hover {
+      border-color: var(--cyan);
+      background: linear-gradient(
+        135deg,
+        rgba(34, 211, 238, 0.24),
+        rgba(91, 140, 255, 0.22)
+      );
+      color: var(--cyan);
     }
 
     .btn-action[aria-disabled="true"] {
@@ -725,6 +746,15 @@
           </svg>
           Serviços
         </button>
+
+        <a href="/web/" class="btn-action btn-action--web">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          Desenvolvimento Web (/web)
+        </a>
 
         <button type="button" class="btn-action" aria-disabled="true" tabindex="-1">
           Projetos
