@@ -299,29 +299,29 @@
         transform 0.15s ease;
     }
 
-    .btn-action:not([aria-disabled="true"]):hover {
+    .btn-action:hover {
       border-color: rgba(34, 211, 238, 0.45);
       background: var(--cyan-dim);
       color: var(--cyan);
       transform: translateY(-1px);
     }
 
-    .btn-action:not([aria-disabled="true"]):focus-visible {
+    .btn-action:focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 3px;
     }
 
-    .btn-action--web {
-      border-color: rgba(34, 211, 238, 0.36);
+    .btn-action--link {
+      border-color: rgba(34, 211, 238, 0.34);
       background: linear-gradient(
         135deg,
-        rgba(34, 211, 238, 0.14),
-        rgba(91, 140, 255, 0.14)
+        rgba(34, 211, 238, 0.13),
+        rgba(91, 140, 255, 0.13)
       );
       color: var(--text);
     }
 
-    .btn-action--web:hover {
+    .btn-action--link:hover {
       border-color: var(--cyan);
       background: linear-gradient(
         135deg,
@@ -329,12 +329,6 @@
         rgba(91, 140, 255, 0.22)
       );
       color: var(--cyan);
-    }
-
-    .btn-action[aria-disabled="true"] {
-      color: var(--muted);
-      opacity: 0.55;
-      cursor: default;
     }
 
     .btn-action svg {
@@ -477,7 +471,7 @@
       color: var(--error);
     }
 
-    /* Modais Minimalistas */
+    /* Modal Minimalista do Currículo */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -514,12 +508,6 @@
 
       transform: translateY(10px) scale(0.98);
       transition: transform 0.22s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .modal-box--wide {
-      width: min(100%, 760px);
-      max-height: 88svh;
-      overflow-y: auto;
     }
 
     .modal-backdrop.is-open .modal-box {
@@ -581,80 +569,6 @@
       font-size: 0.88rem;
       line-height: 1.55;
       color: var(--muted);
-    }
-
-    /* Lista / Cards de Serviços */
-    .services-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-    }
-
-    @media (min-width: 640px) {
-      .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .service-item {
-      padding: 1rem 1.1rem;
-      border-radius: 12px;
-      border: 1px solid var(--surface-border);
-      background: rgba(6, 10, 18, 0.6);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .service-item:hover {
-      border-color: rgba(34, 211, 238, 0.32);
-      background: rgba(13, 20, 34, 0.75);
-    }
-
-    .service-name {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    .service-summary {
-      margin: 0.35rem 0 0;
-      font-size: 0.83rem;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    .service-cta {
-      align-self: flex-start;
-      appearance: none;
-      background: transparent;
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      border-radius: 6px;
-      padding: 0.38rem 0.7rem;
-      font-family:
-        ui-monospace,
-        "SFMono-Regular",
-        Menlo,
-        Consolas,
-        monospace;
-      font-size: 0.76rem;
-      color: var(--cyan);
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .service-cta:hover {
-      background: var(--cyan-dim);
-      border-color: var(--cyan);
-    }
-
-    .service-cta:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
     }
 
     .sr {
@@ -726,7 +640,7 @@
       </p>
 
       <!-- Chamadas / Botões -->
-      <nav class="actions" aria-label="Navegação rápida">
+      <nav class="actions" aria-label="Navegação principal">
         <button type="button" class="btn-action" id="btn-cv">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -737,28 +651,24 @@
           Currículo
         </button>
 
-        <button type="button" class="btn-action" id="btn-services">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-          </svg>
-          Serviços
-        </button>
-
-        <a href="/web/" class="btn-action btn-action--web">
+        <a href="/web/" class="btn-action btn-action--link">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
             <line x1="2" y1="12" x2="22" y2="12"/>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
           </svg>
-          Desenvolvimento Web (/web)
+          Web
         </a>
 
-        <button type="button" class="btn-action" aria-disabled="true" tabindex="-1">
-          Projetos
-        </button>
+        <a href="/ti/" class="btn-action btn-action--link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="7" rx="2"/>
+            <rect x="2" y="14" width="20" height="7" rx="2"/>
+            <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
+            <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+          </svg>
+          TI
+        </a>
       </nav>
     </section>
 
@@ -894,93 +804,6 @@
     </div>
   </div>
 
-  <!-- Modal de Serviços -->
-  <div
-    id="services-modal"
-    class="modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="services-modal-title"
-    aria-hidden="true"
-  >
-    <div class="modal-box modal-box--wide">
-      <button type="button" class="modal-close" id="services-modal-close" aria-label="Fechar janela">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-
-      <span class="modal-badge">Atuação &amp; Soluções</span>
-      <h2 id="services-modal-title" class="modal-title">Como posso ajudar sua operação</h2>
-      <p class="modal-desc">
-        Soluções práticas unindo visão de negócio, ERP corporativo, dados e tecnologia sob medida para reduzir gargalos e dar previsibilidade.
-      </p>
-
-      <div class="services-grid">
-        <article class="service-item">
-          <div>
-            <h3 class="service-name">Consultoria e Sustentação ERP (TOTVS RM &amp; Protheus)</h3>
-            <p class="service-summary">
-              Mais estabilidade e aderência ao negócio com parametrização, sustentação, customizações (ADVPL, RM Reports, Fórmula Visual, Cubos e Planilha.Net) e adequações fiscais.
-            </p>
-          </div>
-          <button type="button" class="service-cta" data-service="Consultoria e Sustentação ERP (TOTVS RM & Protheus)">
-            Solicitar este serviço →
-          </button>
-        </article>
-
-        <article class="service-item">
-          <div>
-            <h3 class="service-name">Integrações, Dados e Automação</h3>
-            <p class="service-summary">
-              Menos trabalho manual e mais confiabilidade com integração entre sistemas, importação de XML/PDF, rotinas CNAB, SQL Server e indicadores para tomada de decisão.
-            </p>
-          </div>
-          <button type="button" class="service-cta" data-service="Integrações, Dados e Automação">
-            Solicitar este serviço →
-          </button>
-        </article>
-
-        <article class="service-item">
-          <div>
-            <h3 class="service-name">Transformação Digital e Projetos de TI</h3>
-            <p class="service-summary">
-              Projetos entregues no prazo e alinhados às áreas: levantamento de requisitos, gestão de fornecedores, GED com assinatura eletrônica, omnichannel e rastreabilidade.
-            </p>
-          </div>
-          <button type="button" class="service-cta" data-service="Transformação Digital e Projetos de TI">
-            Solicitar este serviço →
-          </button>
-        </article>
-
-        <article class="service-item">
-          <div>
-            <h3 class="service-name">Sistemas e Sites Web Sob Medida</h3>
-            <p class="service-summary">
-              Aplicações web e sites rápidos, responsivos e pensados para o dia a dia do cliente, resolvendo fluxos específicos sem engessar a operação.
-            </p>
-          </div>
-          <button type="button" class="service-cta" data-service="Sistemas e Sites Web Sob Medida">
-            Solicitar este serviço →
-          </button>
-        </article>
-
-        <article class="service-item">
-          <div>
-            <h3 class="service-name">Coordenação de TI e Melhoria Contínua</h3>
-            <p class="service-summary">
-              Organização e evolução contínua da área: análise de impacto de mudanças, documentação funcional e técnica, homologação, treinamentos e ponte entre negócio e TI.
-            </p>
-          </div>
-          <button type="button" class="service-cta" data-service="Coordenação de TI e Melhoria Contínua">
-            Solicitar este serviço →
-          </button>
-        </article>
-      </div>
-    </div>
-  </div>
-
   <script>
     (() => {
       const CV_URL = "https://cassiowinkler.com.br/cv/Curr%C3%ADculo-C%C3%A1ssio-Winkler.pdf";
@@ -1019,28 +842,6 @@
         }, 1400);
       }
 
-      /* Helper genérico para abrir/fechar modais */
-      let lastTrigger = null;
-
-      function openModal(modalEl, focusTarget, triggerEl) {
-        if (!modalEl) return;
-        lastTrigger = triggerEl || document.activeElement;
-        modalEl.classList.add("is-open");
-        modalEl.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        window.setTimeout(() => focusTarget && focusTarget.focus(), 80);
-      }
-
-      function closeModal(modalEl, restoreFocus = true) {
-        if (!modalEl) return;
-        modalEl.classList.remove("is-open");
-        modalEl.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-        if (restoreFocus && lastTrigger && typeof lastTrigger.focus === "function") {
-          lastTrigger.focus();
-        }
-      }
-
       /* 2. Modal do Currículo */
       const cvModal = document.getElementById("cv-modal");
       const btnCv = document.getElementById("btn-cv");
@@ -1050,18 +851,44 @@
       const cvPhoneInput = document.getElementById("cv-phone");
       const cvSubmit = document.getElementById("cv-submit");
       const cvStatus = document.getElementById("cv-status");
+      let lastTrigger = null;
+
+      function openCvModal(triggerEl) {
+        if (!cvModal) return;
+        lastTrigger = triggerEl || document.activeElement;
+        cvModal.classList.add("is-open");
+        cvModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        window.setTimeout(() => cvNameInput && cvNameInput.focus(), 80);
+      }
+
+      function closeCvModal(restoreFocus = true) {
+        if (!cvModal) return;
+        cvModal.classList.remove("is-open");
+        cvModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (restoreFocus && lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }
 
       if (btnCv) {
-        btnCv.addEventListener("click", () => openModal(cvModal, cvNameInput, btnCv));
+        btnCv.addEventListener("click", () => openCvModal(btnCv));
       }
       if (btnCvClose) {
-        btnCvClose.addEventListener("click", () => closeModal(cvModal));
+        btnCvClose.addEventListener("click", () => closeCvModal());
       }
       if (cvModal) {
         cvModal.addEventListener("click", (e) => {
-          if (e.target === cvModal) closeModal(cvModal);
+          if (e.target === cvModal) closeCvModal();
         });
       }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && cvModal && cvModal.classList.contains("is-open")) {
+          closeCvModal();
+        }
+      });
 
       /* Intercepta qualquer link apontando para o PDF na página */
       document.addEventListener("click", (e) => {
@@ -1070,14 +897,14 @@
         const href = decodeURIComponent(link.getAttribute("href") || "");
         if (href.includes("/cv/Currículo-Cássio-Winkler.pdf")) {
           e.preventDefault();
-          openModal(cvModal, cvNameInput, link);
+          openCvModal(link);
         }
       });
 
       /* Abre o modal automaticamente se vier com ?cv=1 ou #curriculo */
       const params = new URLSearchParams(window.location.search);
       if (params.get("cv") === "1" || window.location.hash === "#curriculo") {
-        openModal(cvModal, cvNameInput, btnCv);
+        openCvModal(btnCv);
         window.history.replaceState({}, document.title, window.location.pathname);
       }
 
@@ -1125,60 +952,14 @@
             window.setTimeout(() => {
               window.open(CV_URL, "_blank", "noopener,noreferrer");
               cvForm.reset();
-              closeModal(cvModal, false);
+              closeCvModal(false);
               cvStatus.textContent = "";
             }, 450);
           }
         });
       }
 
-      /* 3. Modal de Serviços */
-      const servicesModal = document.getElementById("services-modal");
-      const btnServices = document.getElementById("btn-services");
-      const btnServicesClose = document.getElementById("services-modal-close");
-      const contactNameInput = document.getElementById("c-name");
-      const contactMessageInput = document.getElementById("c-message");
-
-      if (btnServices) {
-        btnServices.addEventListener("click", () => {
-          openModal(servicesModal, btnServicesClose, btnServices);
-        });
-      }
-      if (btnServicesClose) {
-        btnServicesClose.addEventListener("click", () => closeModal(servicesModal));
-      }
-      if (servicesModal) {
-        servicesModal.addEventListener("click", (e) => {
-          if (e.target === servicesModal) closeModal(servicesModal);
-        });
-
-        servicesModal.addEventListener("click", (e) => {
-          const cta = e.target.closest(".service-cta");
-          if (!cta) return;
-          const serviceName = cta.getAttribute("data-service") || "";
-          closeModal(servicesModal, false);
-
-          if (contactMessageInput) {
-            contactMessageInput.value = `Olá Cássio, gostaria de conversar sobre: ${serviceName}.`;
-          }
-          if (contactNameInput) {
-            contactNameInput.scrollIntoView({ behavior: "smooth", block: "center" });
-            window.setTimeout(() => contactNameInput.focus(), 200);
-          }
-        });
-      }
-
-      /* Fechar modal ativo com ESC */
-      document.addEventListener("keydown", (e) => {
-        if (e.key !== "Escape") return;
-        if (cvModal && cvModal.classList.contains("is-open")) {
-          closeModal(cvModal);
-        } else if (servicesModal && servicesModal.classList.contains("is-open")) {
-          closeModal(servicesModal);
-        }
-      });
-
-      /* 4. Envio assíncrono do Formulário de Contato Lateral */
+      /* 3. Envio assíncrono do Formulário de Contato Lateral */
       const contactForm = document.getElementById("contact-form");
       const contactSubmit = document.getElementById("contact-submit");
       const contactStatus = document.getElementById("contact-status");
