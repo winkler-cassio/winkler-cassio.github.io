@@ -992,12 +992,26 @@
         }
       });
 
-      /* Abre o modal automaticamente se vier redirecionado da URL direta do PDF */
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("cv") === "1" || window.location.hash === "#curriculo") {
-        openCvModal();
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
+    /* Abre o modal automaticamente ao acessar a URL do currículo */
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("cv") === "1") {
+  openCvModal();
+
+  // Restaura a URL original do currículo na barra do navegador
+  window.history.replaceState(
+    {},
+    document.title,
+    "/cv/Curr%C3%ADculo-C%C3%A1ssio-Winkler.pdf"
+  );
+} else if (window.location.hash === "#curriculo") {
+  openCvModal();
+  window.history.replaceState(
+    {},
+    document.title,
+    window.location.pathname
+  );
+}
 
       /* Máscara simples de telefone */
       if (cvPhoneInput) {
